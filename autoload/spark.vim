@@ -1,5 +1,5 @@
 " autoload/spark.vim -- spark in vim (the third smart tool). One key opens
-" the `spark> ` prompt; Enter alone completes at the cursor, words rewrite
+" the `sk> ` prompt; Enter alone completes at the cursor, words rewrite
 " the selection (or the whole file when nothing is selected), `? words`
 " asks in a pane on the right, `?` alone reviews, `?? words` goes on in the
 " newest pane's thread. Every run is one call to `spark edit` (contract 10)
@@ -16,7 +16,7 @@
 "     xnoremap <M-s> :<C-u>call spark#prompt(1)<CR>
 " Switch it off with `let g:spark_disable = 1`.
 
-let s:VERSION = '1.0.2'
+let s:VERSION = '1.0.3'
 
 let s:pending = 0          " one run at a time
 let s:current = {}         " the state of the run in flight
@@ -738,7 +738,7 @@ function! spark#prompt(visual) abort
     let bp = {'buf': bufnr('%'), 'win': win_getid()}
     let sel = a:visual ? s:selection(bp.buf) : {}
     try
-        let resp = input('spark> ')
+        let resp = input('sk> ')
     catch /Vim:Interrupt/
         return
     endtry

@@ -1,6 +1,6 @@
 *spark.txt*  spark -- your own AI, in this editor
 
-Your key (the README suggests Alt-s) opens the `spark> ` prompt. What you
+Your key (the README suggests Alt-s) opens the `sk> ` prompt. What you
 type there decides what happens:            *spark* *spark-prompt* *:Spark*
 
     (nothing) Enter      complete at the cursor: the rest of the sentence,

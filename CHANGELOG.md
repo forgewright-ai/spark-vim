@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.0.3
+
+- The prompt reads `sk> `, the name the program has now. Your key opens it as
+  before, and every command and setting keeps its name.
+
 ## 1.0.2
 
 - A summary-shaped rewrite is shown, not spliced: words without a ?

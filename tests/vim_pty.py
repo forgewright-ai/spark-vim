@@ -170,7 +170,7 @@ def main():
         # A. Alt-s, words: a rewrite with nothing selected rewrites the whole file
         m = fresh()
         m.send("\x1bs")
-        ok(m.expect("spark>"), "Alt-s opens the spark> prompt", m.plain()[-300:])
+        ok(m.expect("sk>"), "Alt-s opens the sk> prompt", m.plain()[-300:])
         m.send("make it shine\r")
         ok(m.expect("rewritten"), "the whole file is rewritten in place", m.plain()[-300:])
         m.send(":w\r")
@@ -201,7 +201,7 @@ def main():
         m = Editor([vim, "-N", "-u", vimrc, "-i", "NONE", "big.md"], env, work)
         ok(m.expect("central"), "the big file draws", m.plain()[-200:])
         m.send("\x1bs")
-        m.expect("spark>")
+        m.expect("sk>")
         m.send("summarize this text\r")
         ok(m.expect("spliced"), "a far-shorter rewrite is shown, not spliced", m.plain()[-300:])
         m.send("q")                  # close the pane
@@ -232,7 +232,7 @@ def main():
         m = fresh()
         m.send("$")
         m.send("\x1bs")
-        ok(m.expect("spark>"), "Alt-s again")
+        ok(m.expect("sk>"), "Alt-s again")
         m.send("\r")
         ok(m.expect("STUB-DONE"), "Enter alone completes at the cursor", m.plain()[-300:])
         got = logged()
@@ -245,7 +245,7 @@ def main():
         m = fresh()
         m.send("ggVG")
         m.send("\x1bs")
-        ok(m.expect("spark>"), "Alt-s over a selection")
+        ok(m.expect("sk>"), "Alt-s over a selection")
         m.send("shorter\r")
         ok(m.expect("rewritten"), "the selection is replaced and the message says so", m.plain()[-300:])
         m.send(":w\r")
@@ -264,7 +264,7 @@ def main():
         m = fresh()
         m.send("ggVG")
         m.send("\x1bs")
-        m.expect("spark>")
+        m.expect("sk>")
         m.send("keep it\r")
         ok(m.expect("unchanged"), "a reply equal to the selection says unchanged", m.plain()[-300:])
         m.send(":qa!\r")
@@ -276,7 +276,7 @@ def main():
         # F. spark's stderr is shown verbatim
         m = fresh()
         m.send("\x1bs")
-        m.expect("spark>")
+        m.expect("sk>")
         m.send("fail\r")
         ok(m.expect("no brain today"), "spark's die hint is shown", m.plain()[-300:])
         m.send("\r")
@@ -288,7 +288,7 @@ def main():
         # the stale range; the answer opens in a pane; vim lives on
         m = fresh("hello world\nsecond line\n")
         m.send("\x1bs")
-        m.expect("spark>")
+        m.expect("sk>")
         m.send("slow\r")
         time.sleep(0.5)
         m.send("ggdG")              # the buffer is emptied meanwhile
@@ -307,7 +307,7 @@ def main():
         m = fresh("hello world\nsecond line\n")
         m.send("ggVG")
         m.send("\x1bs")
-        m.expect("spark>")
+        m.expect("sk>")
         m.send("slow\r")
         time.sleep(0.5)
         m.send("ggix\x1b")          # a letter typed at the top meanwhile
@@ -323,7 +323,7 @@ def main():
         def ask_pane(text="hello world\n"):
             mm = fresh(text)
             mm.send("\x1bs")
-            mm.expect("spark>")
+            mm.expect("sk>")
             mm.send("? why\r")
             ok(mm.expect("STUB-ASK"), "the pane answers", mm.plain()[-300:])
             return mm
@@ -402,7 +402,7 @@ def main():
         # question and a second answer under the first
         m = ask_pane()
         m.send("\x1bs")             # from inside the pane: the file is meant
-        m.expect("spark>")
+        m.expect("sk>")
         m.send("?? furthermore\r")
         ok(m.expect("ASKED-furthermore"), "?? answers in the same pane", m.plain()[-300:])
         ids = re.findall(r"--thread (edit-\d+-\d+)", logged())
@@ -416,7 +416,7 @@ def main():
         m = fresh()
         m.send("ggVG")
         m.send("\x1bs")
-        m.expect("spark>")
+        m.expect("sk>")
         m.send("? why\r")
         ok(m.expect("STUB-ASK"), "a selection question answers")
         got = logged()
@@ -430,7 +430,7 @@ def main():
         # P. two panes at once hold two answers
         m = ask_pane()
         m.send("\x1bs")
-        m.expect("spark>")
+        m.expect("sk>")
         m.send("? again\r")
         ok(m.expect("ASKED-again"), "a second ? opens a second pane", m.plain()[-300:])
         m.mark()
@@ -447,7 +447,7 @@ def main():
         # where it lives, nothing runs (no spark call is logged)
         m = fresh()
         m.send("\x1bs")
-        m.expect("spark>")
+        m.expect("sk>")
         m.send("lua\r")
         ok(m.expect("dark"), "the word lua at the prompt points to the shell", m.plain()[-300:])
         time.sleep(0.4)
@@ -460,7 +460,7 @@ def main():
         # ledger clear drops them and says so
         m = fresh()
         m.send("\x1bs")
-        m.expect("spark>")
+        m.expect("sk>")
         m.send("ledger\r")
         ok(m.expect("STUB-LEDGER"), "ledger at the prompt: the notes in a pane", m.plain()[-300:])
         got = logged()
@@ -470,7 +470,7 @@ def main():
         time.sleep(0.5)
         m.mark()
         m.send("\x1bs")
-        m.expect("spark>")
+        m.expect("sk>")
         m.send("ledger clear\r")
         ok(m.expect("dropped"), "ledger clear: spark's line is shown", m.plain()[-300:])
         m.send(":qa!\r")

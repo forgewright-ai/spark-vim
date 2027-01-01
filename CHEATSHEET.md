@@ -38,7 +38,7 @@ Moving and finding
 
 ## 2. the text, with spark
 
-One key (your bind; Alt-s suggested). The `spark> ` prompt opens;
+One key (your bind; Alt-s suggested). The `sk> ` prompt opens;
 what you type there decides what happens. A rewrite comes back
 selected -- a proposal, never applied silently. Answers open in a
 pane on the right; the pane is read-only and single keys act there.
